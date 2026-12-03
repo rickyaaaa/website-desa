@@ -1,0 +1,173 @@
+.budget-page {
+    --budget-band: linear-gradient(105deg, #43813d, #294a25);
+    --budget-shadow: 0 3px 5px rgb(12 31 40 / 28%);
+    max-width: 80rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 4.4vw, 4rem) clamp(1.25rem, 3vw, 2rem) clamp(4rem, 6.6vw, 6rem);
+}
+.budget-page__heading { text-align: center; }
+.budget-page__heading h1 {
+    color: var(--color-sepang-leaf);
+    font-size: clamp(2.2rem, 3.4vw, 3rem);
+    font-weight: 750;
+    line-height: 1.15;
+}
+.budget-page__heading h1::after {
+    content: '';
+    display: block;
+    width: 7.625rem;
+    height: 1px;
+    margin: .35rem auto 0;
+    background: currentColor;
+}
+.budget-page__heading > p { margin-top: .6rem; font-size: .875rem; color: #475a60; }
+.budget-empty { padding: 1.2rem 1rem; color: #475a60; text-align: center; }
+.budget-summary > .budget-empty { grid-column: 1 / -1; }
+.budget-year { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .55rem; margin-top: 1.35rem; font-weight: 650; }
+.budget-year select, .budget-year button { min-height: 2.75rem; padding-inline: .75rem; border: 1px solid #657c64; border-radius: .45rem; cursor: pointer; }
+.budget-year button { background: var(--color-sepang-leaf-ink); color: white; }
+.budget-year button:hover { background: #294a25; }
+.budget-year button:focus-visible { outline-color: #294a25; }
+
+.budget-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 7vw, 5.875rem);
+    margin: clamp(2rem, 3.6vw, 3.25rem) auto 0;
+    max-width: 69.375rem;
+}
+.budget-card {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #fefefe;
+    box-shadow: var(--budget-shadow);
+}
+.budget-card__heading {
+    padding: .75rem .5rem;
+    background: var(--budget-band);
+    color: #fff;
+    text-align: center;
+    font-size: clamp(1rem, 1.45vw, 1.25rem);
+    font-weight: 650;
+}
+.budget-card__amount {
+    display: grid;
+    justify-items: center;
+    gap: .15rem;
+    padding: .5rem .5rem .8rem;
+    font-weight: 750;
+    font-size: clamp(1rem, 1.5vw, 1.28rem);
+}
+.budget-card__amount img { width: 6.25rem; height: auto; }
+
+.budget-page__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(2.2rem, 6.5vw, 6rem);
+    margin-top: clamp(3.4rem, 10.5vw, 9.4rem);
+}
+.budget-chart__pie {
+    position: relative;
+    aspect-ratio: 1;
+}
+.budget-chart__pie canvas { position: absolute; inset: 0; }
+.budget-chart__pie p {
+    position: absolute;
+    inset: 50% 1rem auto;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #475a60;
+}
+.budget-chart__pie:has(noscript p) [data-chart-status] { display: none; }
+.budget-chart__legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .35rem .8rem;
+    max-width: 27rem;
+    margin: clamp(1.1rem, 4vw, 3.4rem) auto 0;
+    font-size: .875rem;
+    line-height: 1.25;
+}
+.budget-chart__legend li { padding-left: 1.25rem; position: relative; }
+.budget-chart__legend li > span {
+    position: absolute;
+    top: .12rem;
+    left: 0;
+    width: .8rem;
+    height: .8rem;
+    background: var(--warna);
+}
+
+.budget-documents { min-height: clamp(22rem, 44vw, 40rem); }
+.budget-documents:has(> .budget-empty) { min-height: auto; }
+.budget-documents .budget-card__heading { padding: 1.1rem .5rem; font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.budget-documents ol { display: grid; gap: clamp(1rem, 2.1vw, 1.9rem); padding: clamp(1.5rem, 4.7vw, 4.25rem) clamp(.85rem, 3.3vw, 3rem); }
+.budget-documents li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .65rem; }
+.budget-documents li strong { font-size: clamp(.95rem, 1.6vw, 1.5rem); }
+.budget-documents__number { min-width: 1.6rem; background: #1d73a9; color: #fff; text-align: center; font: inherit; font-weight: 700; }
+.budget-documents__status, .budget-documents__download {
+    min-width: min(11.6rem, 13vw);
+    padding: .58rem .65rem;
+    border-radius: 1.2rem;
+    background: #eaf2f7;
+    color: #285371;
+    text-align: center;
+    font-size: .875rem;
+    font-weight: 650;
+}
+.budget-documents__download {
+    min-height: 2.75rem;
+    display: grid;
+    align-content: center;
+    background: linear-gradient(105deg, #2975a9, #285371);
+    color: #fff;
+    box-shadow: 0 2px 4px rgb(12 31 40 / 24%);
+}
+.budget-documents__download:hover { background: #23577d; }
+.budget-documents__download:active { background: #173c57; }
+.budget-documents__download:focus-visible { outline-color: #173c57; }
+
+.budget-breakdown {
+    margin-top: clamp(2rem, 4vw, 3.75rem);
+    border: 1px solid #c7d3c6;
+    border-radius: .65rem;
+    padding-inline: clamp(.85rem, 3vw, 1.5rem);
+}
+.budget-breakdown summary {
+    min-height: 2.75rem;
+    padding-block: .8rem;
+    color: var(--color-sepang-leaf-ink);
+    cursor: pointer;
+}
+.budget-breakdown summary:hover { text-decoration: underline; }
+.budget-breakdown summary h2 { display: inline; margin-left: .35rem; font-size: 1.1rem; font-weight: 700; }
+.budget-breakdown__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: clamp(1rem, 4vw, 2.5rem);
+    padding-block: .25rem 1.25rem;
+}
+.budget-breakdown__groups h3 { margin-bottom: .4rem; font-weight: 720; }
+.budget-breakdown__groups dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .15rem .75rem;
+    border-top: 1px solid #dce5da;
+    padding-block: .5rem;
+    font-size: .875rem;
+}
+.budget-breakdown__groups dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.budget-breakdown__total { color: var(--color-sepang-leaf-ink); font-weight: 720; }
+
+@media (width < 48rem) {
+    .budget-page__details { grid-template-columns: minmax(0, 1fr); }
+    .budget-documents { min-height: auto; }
+    .budget-documents__status, .budget-documents__download { min-width: 0; }
+}
+@media (width < 36rem) {
+    .budget-summary { grid-template-columns: minmax(0, 1fr); }
+    .budget-card__amount { grid-template-columns: auto 1fr; align-items: center; padding-inline: 1rem; }
+    .budget-card__amount img { width: 4.5rem; }
+}

@@ -1,0 +1,21 @@
+.village-profile { max-width: 90rem; margin-inline: auto; padding: clamp(2.1rem, 3.5vw, 3.1rem) clamp(1.2rem, 4.5vw, 4rem) clamp(4rem, 8vw, 8rem); }
+.village-profile__identity { display: grid; gap: clamp(1.5rem, 3vw, 2.9rem); margin-block: clamp(1.9rem, 3.6vw, 3.2rem) clamp(3rem, 9vw, 8rem); }
+.village-profile__identity dt { gap: .55rem; color: var(--color-sepang-leaf-ink); font-weight: 700; font-size: clamp(1rem, 1.7vw, 1.5rem); }
+.village-profile__identity dt::before { flex-basis: clamp(1.25rem, 4.1vw, 3.75rem); }
+.village-profile__identity dd { margin: .4rem 0 0 clamp(0rem, 13.7vw, 12.3rem); max-width: 47rem; color: #111; font-size: clamp(1.5rem, 3.35vw, 3rem); font-weight: 770; line-height: 1.21; overflow-wrap: anywhere; }
+.village-profile__section { margin-top: clamp(3.25rem, 8vw, 7.5rem); text-align: center; }
+.village-profile__section h2 { color: var(--color-sepang-leaf); font-size: clamp(1.85rem, 3.4vw, 3rem); font-weight: 750; line-height: 1.15; }
+.village-profile__section h2::after { content: ''; display: block; width: 7.625rem; height: 1px; margin: .55rem auto 0; background: currentColor; }
+.village-profile__portrait { width: min(100%, clamp(10rem, 29vw, 25rem)); aspect-ratio: 1; height: auto; object-fit: cover; margin: clamp(1.2rem, 4vw, 3.4rem) auto .7rem; border-radius: 50%; box-shadow: 0 2px 5px rgb(12 31 40 / 26%); }
+.village-profile__head { margin: 1rem auto; }
+.village-profile__roles { max-width: 56rem; margin: 1.7rem auto 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; }
+.village-profile__roles li { border-radius: .4rem; padding: .75rem .45rem; background: #e1eee5; font-weight: 650; overflow-wrap: anywhere; }
+.village-profile__roles li:nth-child(3n + 1) { color: #fff; background: #346136; }
+.village-profile__roles li:nth-child(3n + 2) { background: #f4e199; }
+.village-profile__vision { margin: clamp(1.5rem, 4vw, 3.4rem) auto 0; max-width: 70rem; font-size: clamp(1.25rem, 2.6vw, 2.35rem); font-style: italic; font-weight: 725; white-space: pre-line; overflow-wrap: anywhere; }
+.village-profile__photo { margin: clamp(1.5rem, 5vw, 4rem) auto 0; width: min(100%, 75rem); height: auto; aspect-ratio: 1200 / 568; object-fit: cover; border-radius: 1rem; }
+.village-profile__history { margin: clamp(1.3rem, 3.5vw, 3rem) auto 0; max-width: 69rem; text-align: left; font-size: clamp(1rem, 1.6vw, 1.4rem); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.village-profile__empty { text-align: center; margin-top: 3rem; color: #475a60; }
+.admin-profile__new-photo { width: min(100%, 12.5rem); height: auto; object-fit: contain; }
+@media (width < 43rem) { .village-profile__identity dd { margin-inline-start: 1.6rem; } }
+@media (width < 32rem) { .village-profile__roles { grid-template-columns: repeat(2,minmax(0,1fr)); } }

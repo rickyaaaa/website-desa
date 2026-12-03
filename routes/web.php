@@ -1,0 +1,55 @@
+<?php
+
+use App\Http\Controllers\PublicNewsController;
+use App\Http\Controllers\PublicBudgetController;
+use App\Http\Controllers\PublicContactController;
+use App\Http\Controllers\PublicHomeController;
+use App\Http\Controllers\PublicProfileController;
+use App\Http\Controllers\AdminBudgetController;
+use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminComplaintController;
+use App\Http\Controllers\AdminContactController;
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminNewsController;
+use App\Http\Controllers\AdminProfileController;
+use App\Http\Controllers\ComplaintController;
+use App\Http\Controllers\VillageStatisticController;
+use App\Http\Middleware\RequireAdmin;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', PublicHomeController::class)->name('home');
+Route::get('/profil', PublicProfileController::class)->name('profil');
+Route::get('/statistik', [VillageStatisticController::class, 'index'])->name('statistik');
+Route::get('/apbdes', [PublicBudgetController::class, 'index'])->name('apbdes');
+Route::get('/apbdes/dokumen/{document}', [PublicBudgetController::class, 'download'])->whereNumber('document')->name('apbdes.dokumen');
+Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'store'])->middleware('throttle:20,1')->name('admin.login.store');
+Route::middleware(RequireAdmin::class)->group(function () {
+    Route::post('/admin/logout', [AdminAuthController::class, 'destroy'])->name('admin.logout');
+    Route::get('/admin/dashboard', AdminDashboardController::class)->name('admin.dashboard');
+    Route::get('/admin/profil', [AdminProfileController::class, 'edit'])->name('admin.profil');
+    Route::put('/admin/profil', [AdminProfileController::class, 'update'])->name('admin.profil.update');
+    Route::get('/admin/statistik', [VillageStatisticController::class, 'edit'])->name('admin.statistik');
+    Route::put('/admin/statistik', [VillageStatisticController::class, 'update'])->name('admin.statistik.update');
+    Route::get('/admin/berita', [AdminNewsController::class, 'index'])->name('admin.berita');
+    Route::get('/admin/berita/create', [AdminNewsController::class, 'create'])->name('admin.berita.create');
+    Route::post('/admin/berita', [AdminNewsController::class, 'store'])->name('admin.berita.store');
+    Route::get('/admin/berita/{article}/edit', [AdminNewsController::class, 'edit'])->whereNumber('article')->name('admin.berita.edit');
+    Route::put('/admin/berita/{article}', [AdminNewsController::class, 'update'])->whereNumber('article')->name('admin.berita.update');
+    Route::delete('/admin/berita', [AdminNewsController::class, 'destroy'])->name('admin.berita.destroy');
+    Route::get('/admin/apbdes', [AdminBudgetController::class, 'edit'])->name('admin.apbdes');
+    Route::put('/admin/apbdes', [AdminBudgetController::class, 'update'])->name('admin.apbdes.update');
+    Route::post('/admin/apbdes/dokumen', [AdminBudgetController::class, 'upload'])->name('admin.apbdes.dokumen');
+    Route::get('/admin/pengaduan', [AdminComplaintController::class, 'index'])->name('admin.pengaduan');
+    Route::get('/admin/pengaduan/{complaint}', [AdminComplaintController::class, 'show'])->whereNumber('complaint')->name('admin.pengaduan.show');
+    Route::patch('/admin/pengaduan/{complaint}', [AdminComplaintController::class, 'update'])->whereNumber('complaint')->name('admin.pengaduan.update');
+    Route::get('/admin/pengaduan/{complaint}/lampiran', [AdminComplaintController::class, 'attachment'])->whereNumber('complaint')->name('admin.pengaduan.lampiran');
+    Route::get('/admin/kontak', [AdminContactController::class, 'edit'])->name('admin.kontak');
+    Route::put('/admin/kontak', [AdminContactController::class, 'update'])->name('admin.kontak.update');
+});
+Route::get('/berita', [PublicNewsController::class, 'index'])->name('berita');
+Route::get('/berita/{slug}', [PublicNewsController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('berita.show');
+Route::get('/kontak', PublicContactController::class)->name('kontak');
+Route::view('/pengaduan', 'public.pengaduan')->name('pengaduan');
+Route::post('/pengaduan', [ComplaintController::class, 'store'])->middleware('throttle:10,1')->name('pengaduan.store');
+Route::get('/pengaduan/sukses', [ComplaintController::class, 'success'])->name('pengaduan.sukses');

@@ -1,0 +1,42 @@
+.admin-login {
+    min-height: 100svh;
+    max-width: 68rem;
+    padding: clamp(2.75rem, 8.7vw, 7.85rem) 1.25rem clamp(3rem, 9vw, 8rem);
+    margin-inline: auto;
+    color: #111;
+}
+.admin-login__heading { text-align: center; }
+.admin-login__heading h1 { font-size: clamp(1.45rem, 2.55vw, 2.3rem); font-weight: 770; line-height: 1.2; text-transform: uppercase; }
+.admin-login__identity { margin-top: clamp(2rem, 4.15vw, 3.75rem); }
+.admin-login__identity img { margin: 0 auto .65rem; width: clamp(6.3rem, 9.5vw, 8.625rem); height: auto; }
+.admin-login__identity p { font-size: clamp(1rem, 1.45vw, 1.25rem); line-height: 1.22; font-weight: 725; }
+.admin-login__form { position: relative; display: grid; gap: clamp(1.2rem, 2.75vw, 2.5rem); max-width: 35rem; margin: clamp(2.3rem, 5.5vw, 5rem) auto 0; }
+.admin-login__form > .admin-field { gap: .95rem; }
+.admin-login__input { position: relative; }
+.admin-login__input > img { position: absolute; top: 50%; left: 1.45rem; transform: translateY(-50%); width: 1.5rem; height: auto; pointer-events: none; }
+.admin-login .admin-input { padding-inline: 3.55rem 3.65rem; }
+.admin-login__toggle { position: absolute; inset: .1rem .65rem .1rem auto; display: grid; place-items: center; min-width: 2.75rem; border-radius: .4rem; }
+.admin-login__toggle:hover { background: #edf2f5; }
+.admin-login__toggle:active { background: #dce7ed; }
+.admin-login__error { justify-self: start; margin-block: -.95rem; color: #a12727; font-weight: 650; }
+.admin-login__error:empty { display: none; }
+.admin-login__submit {
+    justify-self: center;
+    width: min(100%, 17.7rem);
+    min-height: 2.95rem;
+    border-radius: .65rem;
+    background: #286fa6;
+    color: white;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    font-weight: 650;
+    box-shadow: inset 0 3px 4px rgb(0 0 0 / 24%), 0 3px 4px rgb(0 0 0 / 22%);
+}
+.admin-login__submit:hover { background: #1c5c8c; }
+.admin-login__submit:active { background: #15476c; }
+.admin-login__submit:focus-visible { outline-color: #174675; }
+.admin-login__failed { max-width: 36rem; margin-top: clamp(1rem, 6.75vw, 4.3rem); text-align: center; }
+.admin-login__failed h2 { font-size: 1.35rem; text-transform: uppercase; }
+.admin-login__failed-icon { display: grid; place-items: center; width: 5rem; height: 5rem; margin: 1.3rem auto; border: .4rem solid currentColor; border-radius: 50%; color: #b83130; font-size: 4rem; line-height: .7; }
+.admin-login__failed .admin-login__submit { background: #b83130; }
+.admin-login__failed .admin-login__submit:hover { background: #992929; }
