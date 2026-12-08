@@ -39,6 +39,12 @@ class AdminBudgetController extends Controller
             $uniqueYear->ignore($budget);
         }
 
+        // Admin biasa menulis nominal dengan titik ribuan ("1.200.000.000") atau awalan "Rp".
+        $request->merge(collect(['revenue', 'expenditure', 'development'])
+            ->filter(fn (string $key) => is_string($request->input($key)))
+            ->mapWithKeys(fn (string $key) => [$key => self::normalizeRupiah($request->input($key))])
+            ->all());
+
         $data = $request->validate([
             'year' => ['required', 'integer', 'between:1000,9999', $uniqueYear],
             'revenue' => ['required', 'integer', 'between:0,999999999999999'],
@@ -46,7 +52,7 @@ class AdminBudgetController extends Controller
             'development' => ['required', 'integer', 'between:0,999999999999999'],
         ], [
             'required' => ':attribute wajib diisi.',
-            'integer' => ':attribute harus berupa bilangan bulat.',
+            'integer' => ':attribute harus berupa angka bulat tanpa koma, misalnya 1.200.000.000.',
             'between' => ':attribute harus antara :min dan :max.',
             'year.unique' => 'Anggaran untuk tahun ini sudah ada.',
         ], [
@@ -59,6 +65,14 @@ class AdminBudgetController extends Controller
         }
 
         return to_route('admin.apbdes', ['tahun' => $budget->year])->with('budget_status', 'Anggaran berhasil disimpan.');
+    }
+
+    /** "Rp 1.200.000.000" -> "1200000000"; teks lain dibiarkan agar validasi menolaknya. */
+    private static function normalizeRupiah(string $value): string
+    {
+        $digits = preg_replace('/^\s*Rp\.?|[\s\x{00A0}.]/iu', '', $value);
+
+        return preg_match('/\A[0-9]+\z/', $digits) ? $digits : $value;
     }
 
     public function upload(StoreBudgetDocumentRequest $request): RedirectResponse

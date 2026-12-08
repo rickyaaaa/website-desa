@@ -7,7 +7,12 @@
     ];
 @endphp
 <x-admin.layout title="APBDes">
-    <section class="admin-budget" x-data="budgetEditor" data-open-editor="{{ $errors->getBag('default')->any() ? 'yes' : 'no' }}" aria-labelledby="judul-admin-apbdes">
+    @php
+        $adding = ! $budget && request()->boolean('tambah');
+        $suggestedYear = $years->isNotEmpty() ? $years->max() + 1 : (int) date('Y');
+        $amount = fn (string $name) => is_string(old($name)) ? old($name) : ($budget ? number_format($budget->{$name}, 0, ',', '.') : '');
+    @endphp
+    <section class="admin-budget" x-data="budgetEditor" data-open-editor="{{ $errors->getBag('default')->any() || $adding ? 'yes' : 'no' }}" aria-labelledby="judul-admin-apbdes">
         <header class="admin-page-heading">
             <div><h1 id="judul-admin-apbdes">APBDES</h1></div>
             <button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $budget ? 'Edit' : 'Tambah' }}</button>
@@ -85,9 +90,13 @@
                 @foreach ($fields as $name => $field)
                     <div class="admin-field">
                         <label for="edit-{{ $name }}">{{ $field['label'] }}</label>
-                        <input class="admin-input" id="edit-{{ $name }}" name="{{ $name }}" value="{{ old($name, $budget?->{$name}) }}" type="number" inputmode="numeric" step="1" required
-                               min="{{ $field['min'] }}" max="{{ $field['max'] }}" @error($name) aria-invalid="true" aria-describedby="edit-{{ $name }}-error" @enderror
-                               @if ($name === 'year') autofocus @endif>
+                        @if ($name === 'year')
+                            <input class="admin-input" id="edit-year" name="year" value="{{ old('year', $budget?->year ?? $suggestedYear) }}" type="number" inputmode="numeric" step="1" required
+                                   min="{{ $field['min'] }}" max="{{ $field['max'] }}" @error('year') aria-invalid="true" aria-describedby="edit-year-error" @enderror autofocus>
+                        @else
+                            <input class="admin-input" id="edit-{{ $name }}" name="{{ $name }}" value="{{ $amount($name) }}" type="text" inputmode="numeric" autocomplete="off" required
+                                   maxlength="30" placeholder="Contoh: 1.200.000.000" @error($name) aria-invalid="true" aria-describedby="edit-{{ $name }}-error" @enderror>
+                        @endif
                         @error($name)<p class="admin-form-error" id="edit-{{ $name }}-error">{{ $message }}</p>@enderror
                     </div>
                 @endforeach

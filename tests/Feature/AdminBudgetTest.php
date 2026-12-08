@@ -28,6 +28,26 @@ class AdminBudgetTest extends TestCase
         $this->withoutVite()->get('/apbdes?tahun=2025')->assertOk()->assertSeeText("Rp\u{00a0}6.200.000.000");
     }
 
+    public function test_choosing_a_new_year_opens_the_form_and_accepts_rupiah_formatted_amounts(): void
+    {
+        $this->signInAdmin();
+        VillageBudget::create(['year' => 2025, 'revenue' => 5_000_000_000, 'expenditure' => 1, 'development' => 2]);
+
+        $this->withoutVite()->get('/admin/apbdes?tambah=1')->assertOk()
+            ->assertSee('data-open-editor="yes"', false)->assertSee('name="year" value="2026"', false);
+        $this->withoutVite()->get('/admin/apbdes?tahun=2025')->assertSee('data-open-editor="no"', false)
+            ->assertSee('value="5.000.000.000"', false);
+
+        $this->put('/admin/apbdes', ['year' => 2026, 'revenue' => '1.200.000.000', 'expenditure' => 'Rp 950.000.000', 'development' => ' 300 000 000 '])
+            ->assertSessionHasNoErrors()->assertRedirect('/admin/apbdes?tahun=2026');
+        $budget = VillageBudget::where('year', 2026)->sole();
+        $this->assertSame([1_200_000_000, 950_000_000, 300_000_000], [$budget->revenue, $budget->expenditure, $budget->development]);
+
+        $this->put('/admin/apbdes', ['year' => 2027, 'revenue' => '1.200,50', 'expenditure' => 'satu juta', 'development' => '1'])
+            ->assertSessionHasErrors(['revenue', 'expenditure']);
+        $this->assertDatabaseMissing('village_budgets', ['year' => 2027]);
+    }
+
     public function test_unauthenticated_remote_requests_cannot_access_budget_admin(): void
     {
         $this->get('/admin/apbdes')->assertRedirect('/admin/login');
