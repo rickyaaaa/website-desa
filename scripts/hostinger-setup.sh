@@ -60,7 +60,9 @@ fi
 # artisan storage:link butuh exec()/symlink() PHP yang dimatikan di Hostinger
 [ -e public/storage ] || ln -s ../storage/app/public public/storage
 $PHP artisan config:cache
-$PHP artisan route:cache
+# Sengaja tanpa route:cache: auto-deploy Git tidak bisa me-refresh cache,
+# sehingga rute baru akan 404 / membuat halaman error sampai cache dibuat ulang.
+$PHP artisan route:clear
 $PHP artisan view:cache
 
 touch storage/.hostinger-setup-done
