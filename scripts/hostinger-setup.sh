@@ -57,7 +57,8 @@ if [ "$RUN_SEEDERS" = "1" ]; then
     done
 fi
 
-[ -e public/storage ] || $PHP artisan storage:link
+# artisan storage:link butuh exec()/symlink() PHP yang dimatikan di Hostinger
+[ -e public/storage ] || ln -s ../storage/app/public public/storage
 $PHP artisan config:cache
 $PHP artisan route:cache
 $PHP artisan view:cache
