@@ -2,6 +2,8 @@
 # Perbaikan koneksi DB + jalankan ulang setup. Tidak mencetak rahasia apa pun.
 cd "$(dirname "$0")/.."
 [ -f storage/.hostinger-fix-done ] && { echo "Fix sudah selesai."; exit 0; }
+# Cron Hostinger tidak menerima redirect di perintahnya, jadi log ditulis dari sini
+exec >> storage/logs/fix.log 2>&1
 
 PHP=/opt/alt/php83/usr/bin/php
 [ -x "$PHP" ] || PHP=$(command -v php)
