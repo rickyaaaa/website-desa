@@ -1,0 +1,20 @@
+# Hostinger: document root (public_html) berisi root repo Laravel.
+# Semua request diteruskan ke folder public/ supaya file aplikasi
+# (.env, vendor, storage, config, dll.) tidak bisa diakses dari web.
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Teruskan semua request yang belum berada di public/ ke public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Lapisan cadangan: tolak akses langsung ke dotfile (mis. .env, .git)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

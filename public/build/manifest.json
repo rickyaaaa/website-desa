@@ -1,0 +1,43 @@
+{
+  "_chart-PcYv3OyK.js": {
+    "file": "assets/chart-PcYv3OyK.js",
+    "name": "chart"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-Cq9a-JC1.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-Ds45Be81.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/statistics-chart.js",
+      "resources/js/budget-chart.js"
+    ]
+  },
+  "resources/js/budget-chart.js": {
+    "file": "assets/budget-chart-CWN_9ni4.js",
+    "name": "budget-chart",
+    "src": "resources/js/budget-chart.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chart-PcYv3OyK.js"
+    ]
+  },
+  "resources/js/statistics-chart.js": {
+    "file": "assets/statistics-chart-Bz1Popek.js",
+    "name": "statistics-chart",
+    "src": "resources/js/statistics-chart.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_chart-PcYv3OyK.js"
+    ]
+  }
+}
