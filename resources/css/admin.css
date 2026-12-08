@@ -34,6 +34,14 @@
 .admin-account__title { font-size: 1.2rem; font-weight: 730; }
 .admin-account__hint { color: #525252; font-size: .85rem; }
 .admin-account__save { justify-self: start; }
+.admin-account__password { position: relative; }
+.admin-account__password .admin-input { padding-right: 3.6rem; }
+.admin-account__toggle { position: absolute; inset: .25rem .35rem .25rem auto; display: grid; place-items: center; min-width: 2.75rem; border-radius: .45rem; }
+.admin-account__toggle img { width: 1.4rem; height: auto; opacity: .6; }
+.admin-account__toggle:hover { background: #edf2f5; }
+.admin-account__toggle[aria-pressed='true'] { background: #dce7ed; }
+.admin-account__toggle[aria-pressed='true'] img { opacity: 1; }
+.admin-account__toggle[hidden] { display: none; }
 .admin-account [aria-invalid='true'] { border-color: #a12727; }
 .admin-topbar__avatar { width: 2.7rem; aspect-ratio: 1; flex: none; border: 3px solid currentColor; border-radius: 50%; position: relative; overflow: hidden; }
 .admin-topbar__avatar::before, .admin-topbar__avatar::after { content: ''; position: absolute; left: 50%; border: 3px solid currentColor; border-radius: 50%; transform: translateX(-50%); }

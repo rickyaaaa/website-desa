@@ -22,10 +22,19 @@
                 @php($describedBy = trim(($hint ? "akun-{$name}-hint " : '').($errors->has($name) ? "akun-{$name}-error" : '')))
                 <div class="admin-field">
                     <label for="akun-{{ $name }}">{{ $label }}</label>
-                    <input id="akun-{{ $name }}" class="admin-input" type="password" name="{{ $name }}" autocomplete="{{ $autocomplete }}" maxlength="128" required
-                           @if ($name !== 'current_password') minlength="8" @endif
-                           @error($name) aria-invalid="true" @enderror
-                           @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif>
+                    <div class="admin-account__password" x-data="{ visible: false }">
+                        <input id="akun-{{ $name }}" class="admin-input" type="password" name="{{ $name }}" autocomplete="{{ $autocomplete }}" maxlength="128" required
+                               x-bind:type="visible ? 'text' : 'password'"
+                               @if ($name !== 'current_password') minlength="8" @endif
+                               @error($name) aria-invalid="true" @enderror
+                               @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif>
+                        <button class="admin-account__toggle" type="button" x-on:click="visible = !visible" aria-controls="akun-{{ $name }}"
+                                aria-pressed="false" x-bind:aria-pressed="visible.toString()" hidden x-bind:hidden="false"
+                                aria-label="Tampilkan {{ strtolower($label) }}"
+                                x-bind:aria-label="(visible ? 'Sembunyikan' : 'Tampilkan') + ' {{ strtolower($label) }}'">
+                            <img src="{{ asset('images/admin/login/mata.webp') }}" alt="" width="26" height="24">
+                        </button>
+                    </div>
                     @if ($hint)<p id="akun-{{ $name }}-hint" class="admin-account__hint">{{ $hint }}</p>@endif
                     @error($name)<p class="admin-form-error" id="akun-{{ $name }}-error">{{ $message }}</p>@enderror
                 </div>
