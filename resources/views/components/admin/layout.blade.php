@@ -19,7 +19,7 @@
                 <span aria-hidden="true">☰</span><span class="sr-only">Menu admin</span>
             </button>
             <div class="admin-topbar__account">
-                <span>{{ auth()->user()?->name ?? 'Admin Desa Sepang' }}</span>
+                <a class="admin-topbar__name" href="{{ route('admin.akun') }}" title="Pengaturan akun" @if (request()->routeIs('admin.akun')) aria-current="page" @endif>{{ auth()->user()?->name ?? 'Admin Desa Sepang' }}</a>
                 <span class="admin-topbar__avatar" aria-hidden="true"></span>
                 <form method="post" action="{{ route('admin.logout') }}">
                     @csrf

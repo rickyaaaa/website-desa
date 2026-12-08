@@ -5,6 +5,7 @@ use App\Http\Controllers\PublicBudgetController;
 use App\Http\Controllers\PublicContactController;
 use App\Http\Controllers\PublicHomeController;
 use App\Http\Controllers\PublicProfileController;
+use App\Http\Controllers\AdminAccountController;
 use App\Http\Controllers\AdminBudgetController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminComplaintController;
@@ -27,6 +28,8 @@ Route::post('/admin/login', [AdminAuthController::class, 'store'])->middleware('
 Route::middleware(RequireAdmin::class)->group(function () {
     Route::post('/admin/logout', [AdminAuthController::class, 'destroy'])->name('admin.logout');
     Route::get('/admin/dashboard', AdminDashboardController::class)->name('admin.dashboard');
+    Route::get('/admin/akun', [AdminAccountController::class, 'edit'])->name('admin.akun');
+    Route::put('/admin/akun/password', [AdminAccountController::class, 'updatePassword'])->middleware('throttle:10,1')->name('admin.akun.password');
     Route::get('/admin/profil', [AdminProfileController::class, 'edit'])->name('admin.profil');
     Route::put('/admin/profil', [AdminProfileController::class, 'update'])->name('admin.profil.update');
     Route::get('/admin/statistik', [VillageStatisticController::class, 'edit'])->name('admin.statistik');
