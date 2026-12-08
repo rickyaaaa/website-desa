@@ -28,11 +28,11 @@
                                @if ($name !== 'current_password') minlength="8" @endif
                                @error($name) aria-invalid="true" @enderror
                                @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif>
-                        <button class="admin-account__toggle" type="button" x-on:click="visible = !visible" aria-controls="akun-{{ $name }}"
+                        <button class="admin-account__toggle admin-eye" type="button" x-on:click="visible = !visible" aria-controls="akun-{{ $name }}"
                                 aria-pressed="false" x-bind:aria-pressed="visible.toString()" hidden x-bind:hidden="false"
                                 aria-label="Tampilkan {{ strtolower($label) }}"
                                 x-bind:aria-label="(visible ? 'Sembunyikan' : 'Tampilkan') + ' {{ strtolower($label) }}'">
-                            <img src="{{ asset('images/admin/login/mata.webp') }}" alt="" width="26" height="24">
+                            <x-admin.password-eye />
                         </button>
                     </div>
                     @if ($hint)<p id="akun-{{ $name }}-hint" class="admin-account__hint">{{ $hint }}</p>@endif

@@ -37,10 +37,12 @@
 .admin-account__password { position: relative; }
 .admin-account__password .admin-input { padding-right: 3.6rem; }
 .admin-account__toggle { position: absolute; inset: .25rem .35rem .25rem auto; display: grid; place-items: center; min-width: 2.75rem; border-radius: .45rem; }
-.admin-account__toggle img { width: 1.4rem; height: auto; opacity: .6; }
 .admin-account__toggle:hover { background: #edf2f5; }
-.admin-account__toggle[aria-pressed='true'] { background: #dce7ed; }
-.admin-account__toggle[aria-pressed='true'] img { opacity: 1; }
+.admin-eye { color: #3d3d3d; }
+.admin-eye__icon { width: 1.45rem; height: 1.45rem; }
+.admin-eye__icon--on,
+.admin-eye[aria-pressed='true'] .admin-eye__icon--off { display: none; }
+.admin-eye[aria-pressed='true'] .admin-eye__icon--on { display: block; }
 .admin-account__toggle[hidden] { display: none; }
 .admin-account [aria-invalid='true'] { border-color: #a12727; }
 .admin-topbar__avatar { width: 2.7rem; aspect-ratio: 1; flex: none; border: 3px solid currentColor; border-radius: 50%; position: relative; overflow: hidden; }

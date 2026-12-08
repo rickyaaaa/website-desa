@@ -16,7 +16,7 @@ class AdminAccountTest extends TestCase
         $this->signInAdmin();
 
         $this->withoutVite()->get('/admin/akun')->assertOk()->assertSeeText('Ganti Password')->assertSee('href="'.route('admin.akun').'"', false)
-            ->assertSee('aria-label="Tampilkan password saat ini"', false)->assertSee('aria-controls="akun-password_confirmation"', false);
+            ->assertSee('aria-label="Tampilkan password saat ini"', false)->assertSee('aria-controls="akun-password_confirmation"', false)->assertSee('admin-eye__icon--on', false);
         $this->put('/admin/akun/password', [
             'current_password' => 'sandi-khusus-tes',
             'password' => 'sandi-baru-aman',

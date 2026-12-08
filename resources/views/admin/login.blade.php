@@ -32,9 +32,10 @@
                     <img src="{{ asset('images/admin/login/kunci.webp') }}" alt="" width="24" height="24">
                     <input id="password" name="password" type="password" class="admin-input" required maxlength="128" autocomplete="current-password"
                            x-bind:type="visible ? 'text' : 'password'">
-                    <button class="admin-login__toggle" type="button" x-on:click="visible = !visible" aria-controls="password"
+                    <button class="admin-login__toggle admin-eye" type="button" x-on:click="visible = !visible" aria-controls="password"
+                            aria-pressed="false" x-bind:aria-pressed="visible.toString()"
                             x-bind:aria-label="visible ? 'Sembunyikan password' : 'Tampilkan password'" aria-label="Tampilkan password">
-                        <img src="{{ asset('images/admin/login/mata.webp') }}" alt="" width="26" height="24">
+                        <x-admin.password-eye />
                     </button>
                 </div>
             </div>
