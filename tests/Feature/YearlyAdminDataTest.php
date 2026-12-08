@@ -53,6 +53,22 @@ class YearlyAdminDataTest extends TestCase
         $this->get('/kontak')->assertOk()->assertSeeText('baru@example.test')->assertDontSeeText('lama@example.test');
     }
 
+    public function test_adding_a_year_starts_with_an_empty_form_for_profile_and_statistics(): void
+    {
+        $this->signInAdmin();
+        $this->put('/admin/profil', self::PROFILE + ['year' => 2025, 'name' => 'Desa Lama Sekali'])->assertRedirect('/admin/profil?tahun=2025');
+        VillageStatistic::create(['year' => 2025, 'population' => 98765, 'households' => 4321, 'hamlets' => 3]);
+
+        foreach (['profil' => 'Desa Lama Sekali', 'statistik' => '98765'] as $menu => $oldValue) {
+            $this->withoutVite()->get("/admin/{$menu}?tambah=1")->assertOk()
+                ->assertSee('data-open-editor="yes"', false)
+                ->assertSeeText('Menambahkan data tahun baru.')->assertDontSeeText('disalin dari tahun')
+                ->assertDontSee('value="'.$oldValue.'"', false)->assertSee('name="record_id" value=""', false);
+        }
+        $this->get('/admin/profil?tambah=1')->assertSeeText('Jika tidak diunggah, foto tahun 2025 dipakai.');
+        $this->get('/admin/statistik?tahun=2025')->assertSee('value="98765"', false);
+    }
+
     public function test_statistics_per_year_drive_the_dashboard_filter_without_filtering_complaints(): void
     {
         $this->signInAdmin();

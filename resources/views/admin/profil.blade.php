@@ -83,7 +83,7 @@
                                x-on:change="previewImage($event)" aria-describedby="profil-hint-{{ $key }} @error($key) profil-error-{{ $key }} @enderror"
                                @error($key) aria-invalid="true" @enderror>
                         <template x-if="imageUrl"><img class="admin-profile__new-photo" :src="imageUrl" alt="Pratinjau {{ strtolower($label) }}" width="200" height="140"></template>
-                        <p id="profil-hint-{{ $key }}">JPG atau PNG, maksimal 2 MB.@if ($isNew && $copiedFrom) Jika tidak diunggah, foto tahun {{ $copiedFrom }} dipakai.@endif</p>
+                        <p id="profil-hint-{{ $key }}">JPG atau PNG, maksimal 2 MB.@if ($isNew && $years->isNotEmpty()) Jika tidak diunggah, foto tahun {{ $years->first() }} dipakai.@endif</p>
                         <p class="admin-form-error" aria-live="polite" x-text="imageError"></p>
                         @error($key)<p class="admin-form-error" id="profil-error-{{ $key }}">{{ $message }}</p>@enderror
                     </div>

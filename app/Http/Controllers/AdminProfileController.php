@@ -22,7 +22,7 @@ class AdminProfileController extends Controller
 
     public function edit(Request $request): View
     {
-        $state = YearFilter::forEdit($request, VillageProfile::class);
+        $state = YearFilter::forEdit($request, VillageProfile::class, copyLatest: false);
 
         return view('admin.profil', $state + [
             'profile' => $state['record'],

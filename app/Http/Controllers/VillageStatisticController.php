@@ -22,7 +22,7 @@ class VillageStatisticController extends Controller
 
     public function edit(Request $request): View
     {
-        $state = YearFilter::forEdit($request, VillageStatistic::class);
+        $state = YearFilter::forEdit($request, VillageStatistic::class, copyLatest: false);
 
         return view('admin.statistik', $state + [
             'values' => $state['record']->formValues(),
