@@ -42,6 +42,10 @@ class AdminBudgetTest extends TestCase
             ->assertSessionHasNoErrors()->assertRedirect('/admin/apbdes?tahun=2026');
         $budget = VillageBudget::where('year', 2026)->sole();
         $this->assertSame([1_200_000_000, 950_000_000, 300_000_000], [$budget->revenue, $budget->expenditure, $budget->development]);
+        $this->withoutVite()->get('/admin/apbdes?tahun=2026')->assertSeeText('dokumen rincian PDF bisa diunggah di bawah')
+            ->assertSee('name="document"', false)->assertDontSeeText('Gambar Pengelolaan');
+        $this->withoutVite()->get('/admin/apbdes?tambah=1')->assertDontSee('name="document"', false)
+            ->assertSeeText('Simpan dulu data anggaran tahun ini');
 
         $this->put('/admin/apbdes', ['year' => 2027, 'revenue' => '1.200,50', 'expenditure' => 'satu juta', 'development' => '1'])
             ->assertSessionHasErrors(['revenue', 'expenditure']);

@@ -8,12 +8,12 @@
     "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DBDy5SZk.css",
+    "file": "assets/app-BRj7u4pD.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-Ds45Be81.js",
+    "file": "assets/app-BPkkEmVr.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

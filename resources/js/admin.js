@@ -62,10 +62,6 @@ export function imagePreview() {
     };
 }
 
-export function budgetEditor() {
-    return { ...adminEditor(), ...imagePreview() };
-}
-
 export function budgetPdfUpload() {
     return {
         error: '',

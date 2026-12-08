@@ -1,5 +1,5 @@
 import Alpine from 'alpinejs';
-import { adminEditor, adminMenu, budgetEditor, budgetPdfUpload, imagePreview } from './admin.js';
+import { adminEditor, adminMenu, budgetPdfUpload, imagePreview } from './admin.js';
 import { adminLogin } from './admin-login.js';
 import { adminNewsList } from './admin-news.js';
 import { newsGalleryEditor, newsGalleryViewer } from './news-gallery.js';
@@ -23,7 +23,6 @@ Alpine.data('adminLogin', adminLogin);
 Alpine.data('adminNewsList', adminNewsList);
 Alpine.data('newsGalleryEditor', newsGalleryEditor);
 Alpine.data('newsGalleryViewer', newsGalleryViewer);
-Alpine.data('budgetEditor', budgetEditor);
 Alpine.data('budgetPdfUpload', budgetPdfUpload);
 Alpine.data('complaintPhoto', complaintPhoto);
 Alpine.data('complaintForm', complaintForm);

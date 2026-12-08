@@ -64,7 +64,11 @@ class AdminBudgetController extends Controller
             throw ValidationException::withMessages(['year' => 'Anggaran untuk tahun ini sudah ada.']);
         }
 
-        return to_route('admin.apbdes', ['tahun' => $budget->year])->with('budget_status', 'Anggaran berhasil disimpan.');
+        $status = $budget->wasRecentlyCreated
+            ? 'Anggaran tahun '.$budget->year.' berhasil disimpan. Sekarang dokumen rincian PDF bisa diunggah di bawah.'
+            : 'Anggaran berhasil disimpan.';
+
+        return to_route('admin.apbdes', ['tahun' => $budget->year])->with('budget_status', $status);
     }
 
     /** "Rp 1.200.000.000" -> "1200000000"; teks lain dibiarkan agar validasi menolaknya. */

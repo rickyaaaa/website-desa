@@ -12,7 +12,7 @@
         $suggestedYear = $years->isNotEmpty() ? $years->max() + 1 : (int) date('Y');
         $amount = fn (string $name) => is_string(old($name)) ? old($name) : ($budget ? number_format($budget->{$name}, 0, ',', '.') : '');
     @endphp
-    <section class="admin-budget" x-data="budgetEditor" data-open-editor="{{ $errors->getBag('default')->any() || $adding ? 'yes' : 'no' }}" aria-labelledby="judul-admin-apbdes">
+    <section class="admin-budget" x-data="adminEditor" data-open-editor="{{ $errors->getBag('default')->any() || $adding ? 'yes' : 'no' }}" aria-labelledby="judul-admin-apbdes">
         <header class="admin-page-heading">
             <div><h1 id="judul-admin-apbdes">APBDES</h1></div>
             <button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $budget ? 'Edit' : 'Tambah' }}</button>
@@ -31,19 +31,14 @@
                 </div>
             @endforeach
 
-            <div class="admin-field admin-budget__image">
-                <h2>Gambar Pengelolaan APBDES</h2>
-                <div class="admin-budget__preview">
-                    <p x-show="!imageUrl">Belum ada gambar</p>
-                    <template x-if="imageUrl"><img :src="imageUrl" alt="Pratinjau gambar pengelolaan APBDes" width="412" height="162"></template>
-                </div>
-                <input class="sr-only" id="gambar-apbdes" type="file" accept="image/jpeg,image/png" x-on:change="previewImage($event)">
-                <label class="admin-button admin-budget__image-picker" for="gambar-apbdes">Gambar<span class="sr-only"> pengelolaan APBDes</span></label>
-                <p class="admin-form-error" role="alert" x-show="imageError" x-text="imageError"></p>
-            </div>
-            @if ($budget)
+            @if (! $budget)
                 <section class="admin-budget__documents" aria-labelledby="kelola-dokumen-apbdes">
-                    <h2 id="kelola-dokumen-apbdes">Dokumen PDF</h2>
+                    <h2 id="kelola-dokumen-apbdes">Dokumen Rincian APBDes (PDF)</h2>
+                    <p>Simpan dulu data anggaran tahun ini lewat tombol <strong>Tambah</strong>. Setelah itu, dokumen rincian PDF bisa diunggah di bagian ini.</p>
+                </section>
+            @else
+                <section class="admin-budget__documents" aria-labelledby="kelola-dokumen-apbdes">
+                    <h2 id="kelola-dokumen-apbdes">Dokumen Rincian APBDes (PDF)</h2>
                     @if ($budget->documents->isNotEmpty())
                         <ul>
                             @foreach ($budget->documents as $document)
