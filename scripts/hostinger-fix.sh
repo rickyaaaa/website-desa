@@ -11,6 +11,12 @@ echo "== $(date) PHP $($PHP -r 'echo PHP_VERSION;')"
 [ -f .env ] || { echo ".env tidak ada"; exit 1; }
 echo "== DB_HOST sekarang: $(grep ^DB_HOST= .env)"
 
+# Opsional: samakan password .env dengan password user MySQL (dikirim via env, tidak dicetak)
+if [ -n "$NEW_DB_PASSWORD" ]; then
+    sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=$NEW_DB_PASSWORD|" .env
+    echo "== DB_PASSWORD di .env diperbarui"
+fi
+
 WORKING=$($PHP -r '
     $env = [];
     foreach (file(".env", FILE_IGNORE_NEW_LINES) as $l) {
