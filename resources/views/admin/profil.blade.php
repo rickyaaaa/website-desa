@@ -4,13 +4,14 @@
     $photos = ['photo' => 'Foto Desa', 'head_photo' => 'Foto Kepala Desa'];
 @endphp
 <x-admin.layout title="Profil Desa">
-    <section class="admin-budget" x-data="adminEditor" data-open-editor="{{ $errors->any() || ($isNew && request()->boolean('tambah')) ? 'yes' : 'no' }}">
+    <section class="admin-budget" x-data="adminEditor" data-open-editor="{{ ! $locked && ($errors->any() || ($isNew && request()->boolean('tambah'))) ? 'yes' : 'no' }}">
         <header class="admin-page-heading">
             <div><h1>Profil Desa</h1></div>
-            <button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $hasProfile ? 'Edit' : 'Tambah' }}</button>
+            @unless ($locked)<button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $hasProfile ? 'Edit' : 'Tambah' }}</button>@endunless
         </header>
         <x-admin.year-filter :years="$years" :selected="$selectedYear" route="admin.profil" :add-url="route('admin.profil', ['tambah' => 1])"
                              :adding="$isNew && $years->isNotEmpty()" :copied-from="$copiedFrom" />
+        <x-admin.archive-notice route="admin.profil" :year="$selectedYear" :archived="$archived" :correcting="$correcting" />
         @if (session('profile_status'))<p class="admin-form-notice admin-preview__notice" role="status">{{ session('profile_status') }}</p>@endif
         <div class="admin-preview__summary">
             <div class="admin-preview__values">
@@ -39,6 +40,7 @@
                 <a class="admin-complaints__link" href="{{ route('profil') }}">Lihat Profil Desa</a>
             </div>
         </div>
+        @unless ($locked)
         <dialog class="admin-dialog" x-ref="dialog" x-on:close="$dispatch('reset-profile-image'); $refs.edit.focus()" aria-labelledby="edit-profil-title">
             <header>
                 <h2 id="edit-profil-title">Profil Desa {{ $isNew ? '(Tahun Baru)' : $profile->year }}</h2>
@@ -91,5 +93,6 @@
                 <button class="admin-button admin-dialog__save admin-preview__wide" type="submit">Simpan</button>
             </form>
         </dialog>
+        @endunless
     </section>
 </x-admin.layout>

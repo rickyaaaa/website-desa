@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBudgetDocumentRequest;
 use App\Models\BudgetDocument;
 use App\Models\VillageBudget;
+use App\Support\ArchiveLock;
 use App\Support\VillageUpload;
 use App\Support\YearFilter;
 use Illuminate\Contracts\View\View;
@@ -27,13 +28,14 @@ class AdminBudgetController extends Controller
         $year = YearFilter::resolve($request, $years);
         $budget = $request->boolean('tambah') || $year === null ? null : VillageBudget::with('documents')->where('year', $year)->first();
 
-        return view('admin.apbdes', ['years' => $years, 'budget' => $budget]);
+        return view('admin.apbdes', ['years' => $years, 'budget' => $budget] + ArchiveLock::state($request, $budget?->year, $years));
     }
 
     public function update(Request $request): RedirectResponse
     {
         $id = $request->validate(['budget_id' => ['nullable', 'integer', 'exists:village_budgets,id']])['budget_id'] ?? null;
         $budget = $id ? VillageBudget::findOrFail($id) : new VillageBudget;
+        ArchiveLock::ensureEditable($request, $budget->year, VillageBudget::query()->pluck('year'));
         $uniqueYear = Rule::unique('village_budgets', 'year');
         if ($budget->exists) {
             $uniqueYear->ignore($budget);
@@ -83,6 +85,7 @@ class AdminBudgetController extends Controller
     {
         $data = $request->validated();
         $budget = VillageBudget::findOrFail($data['budget_id']);
+        ArchiveLock::ensureEditable($request, $budget->year, VillageBudget::query()->pluck('year'));
         $file = $request->file('document');
         $disk = Storage::disk('public');
         try {

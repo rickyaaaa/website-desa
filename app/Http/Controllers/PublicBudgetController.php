@@ -12,16 +12,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PublicBudgetController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $years = VillageBudget::query()->latest('year')->pluck('year');
-        $requested = $request->query('tahun');
-        $year = $requested === null ? $years->first() : null;
-        if (is_string($requested) && preg_match('/^[1-9][0-9]{3}$/D', $requested)) {
-            $year = (int) $requested;
-        }
-
-        $budget = $year === null ? null : VillageBudget::query()->with(['items', 'documents'])->where('year', $year)->first();
+        // Publik hanya melihat anggaran terbaru; tahun sebelumnya menjadi arsip di panel admin.
+        $budget = VillageBudget::query()->with(['items', 'documents'])->latest('year')->first();
         $summary = $items = $documents = $composition = [];
 
         if ($budget !== null) {
@@ -53,14 +47,15 @@ class PublicBudgetController extends Controller
         }
 
         return view('public.apbdes', [
-            'years' => $years, 'year' => $year, 'unavailable' => $requested !== null && $budget === null,
+            'year' => $budget?->year,
             'ringkasan' => $summary, 'komposisi' => $composition, 'rincian' => $items, 'dokumen' => $documents,
         ]);
     }
 
-    public function download(BudgetDocument $document): StreamedResponse
+    public function download(Request $request, BudgetDocument $document): StreamedResponse
     {
-        abort_unless($this->hasDownload($document), 404);
+        $public = (int) $document->budget->year === (int) VillageBudget::query()->max('year');
+        abort_unless(($public || $request->user() !== null) && $this->hasDownload($document), 404);
 
         $name = "apbdes-{$document->budget->year}-{$document->type->value}.pdf";
 

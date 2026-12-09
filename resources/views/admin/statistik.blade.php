@@ -1,11 +1,12 @@
 <x-admin.layout title="Statistik Desa">
-    <section class="admin-budget admin-stats" x-data="adminEditor" data-open-editor="{{ $errors->any() || ($isNew && request()->boolean('tambah')) ? 'yes' : 'no' }}">
+    <section class="admin-budget admin-stats" x-data="adminEditor" data-open-editor="{{ ! $locked && ($errors->any() || ($isNew && request()->boolean('tambah'))) ? 'yes' : 'no' }}">
         <header class="admin-page-heading">
             <div><h1>Statistik Desa</h1></div>
-            <button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $hasStatistics ? 'Edit' : 'Tambah' }}</button>
+            @unless ($locked)<button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $hasStatistics ? 'Edit' : 'Tambah' }}</button>@endunless
         </header>
         <x-admin.year-filter :years="$years" :selected="$selectedYear" route="admin.statistik" :add-url="route('admin.statistik', ['tambah' => 1])"
                              :adding="$isNew && $years->isNotEmpty()" :copied-from="$copiedFrom" />
+        <x-admin.archive-notice route="admin.statistik" :year="$selectedYear" :archived="$archived" :correcting="$correcting" />
         <div class="admin-stats__data">
             <x-admin.stats-fields :groups="$groups" :values="$values" />
         </div>
@@ -29,6 +30,7 @@
         </section>
         @endif
 
+        @unless ($locked)
         <dialog class="admin-dialog" x-ref="dialog" x-on:close="$refs.edit.focus()" aria-labelledby="edit-statistik-title">
             <header>
                 <h2 id="edit-statistik-title">Statistik Desa {{ $isNew ? '(Tahun Baru)' : $record->year }}</h2>
@@ -42,5 +44,6 @@
                 <button class="admin-button admin-dialog__save" type="submit">Simpan</button>
             </form>
         </dialog>
+        @endunless
     </section>
 </x-admin.layout>

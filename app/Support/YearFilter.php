@@ -27,7 +27,7 @@ class YearFilter
      * untuk Profil dan Statistik, yang datanya berubah tiap tahun).
      *
      * @param  class-string<Model>  $model  model yang memakai HasYearlyRecords
-     * @return array{years: Collection, selectedYear: ?int, record: Model, isNew: bool, copiedFrom: ?int, newYear: int}
+     * @return array{years: Collection, selectedYear: ?int, record: Model, isNew: bool, copiedFrom: ?int, newYear: int, archived: bool, correcting: bool, locked: bool}
      */
     public static function forEdit(Request $request, string $model, bool $copyLatest = true): array
     {
@@ -50,6 +50,6 @@ class YearFilter
             'isNew' => $isNew,
             'copiedFrom' => $isNew && $copyLatest ? $years->first() : null,
             'newYear' => $newYear,
-        ];
+        ] + ArchiveLock::state($request, $selectedYear, $years);
     }
 }

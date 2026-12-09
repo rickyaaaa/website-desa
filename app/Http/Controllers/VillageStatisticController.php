@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateVillageStatisticRequest;
 use App\Models\VillageStatistic;
+use App\Support\ArchiveLock;
 use App\Support\YearFilter;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -35,6 +36,7 @@ class VillageStatisticController extends Controller
     {
         $data = $request->validated();
         $statistic = isset($data['record_id']) ? VillageStatistic::findOrFail($data['record_id']) : new VillageStatistic;
+        ArchiveLock::ensureEditable($request, $statistic->year, VillageStatistic::years());
         try {
             $statistic->fill(['year' => $data['year']] + VillageStatistic::attributesFromForm($data))->save();
         } catch (UniqueConstraintViolationException) {

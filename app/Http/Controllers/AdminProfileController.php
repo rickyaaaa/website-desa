@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateVillageProfileRequest;
 use App\Models\VillageProfile;
+use App\Support\ArchiveLock;
 use App\Support\VillageUpload;
 use App\Support\YearFilter;
 use Illuminate\Contracts\View\View;
@@ -35,6 +36,9 @@ class AdminProfileController extends Controller
     {
         $data = $request->safe()->except(['photo', 'head_photo', 'record_id']);
         $recordId = $request->validated('record_id');
+        if ($recordId) {
+            ArchiveLock::ensureEditable($request, VillageProfile::findOrFail($recordId)->year, VillageProfile::years());
+        }
         $uploads = [];
         $disk = Storage::disk('public');
 

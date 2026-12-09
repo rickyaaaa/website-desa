@@ -12,15 +12,16 @@
         $suggestedYear = $years->isNotEmpty() ? $years->max() + 1 : (int) date('Y');
         $amount = fn (string $name) => is_string(old($name)) ? old($name) : ($budget ? number_format($budget->{$name}, 0, ',', '.') : '');
     @endphp
-    <section class="admin-budget" x-data="adminEditor" data-open-editor="{{ $errors->getBag('default')->any() || $adding ? 'yes' : 'no' }}" aria-labelledby="judul-admin-apbdes">
+    <section class="admin-budget" x-data="adminEditor" data-open-editor="{{ ! $locked && ($errors->getBag('default')->any() || $adding) ? 'yes' : 'no' }}" aria-labelledby="judul-admin-apbdes">
         <header class="admin-page-heading">
             <div><h1 id="judul-admin-apbdes">APBDES</h1></div>
-            <button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $budget ? 'Edit' : 'Tambah' }}</button>
+            @unless ($locked)<button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $budget ? 'Edit' : 'Tambah' }}</button>@endunless
         </header>
 
         <div class="admin-budget__fields">
             <x-admin.year-filter class="admin-year-filter--inline" :years="$years" :selected="$budget?->year" route="admin.apbdes" id="tahun-dikelola"
                                  :add-url="$budget ? route('admin.apbdes', ['tambah' => 1]) : null" :adding="! $budget && $years->isNotEmpty()" />
+            <x-admin.archive-notice route="admin.apbdes" :year="$budget?->year" :archived="$archived" :correcting="$correcting" />
             @if (session('budget_status'))<p class="admin-form-notice" role="status">{{ session('budget_status') }}</p>@endif
             @foreach ($fields as $name => $field)
                 <div class="admin-field">
@@ -42,15 +43,19 @@
                     @if ($budget->documents->isNotEmpty())
                         <ul>
                             @foreach ($budget->documents as $document)
-                                <li><a class="admin-complaints__link" href="{{ route('apbdes.dokumen', $document) }}">{{ $document->original_name }}</a></li>
+                                <li><strong>{{ $document->type->label() }}:</strong> <a class="admin-complaints__link" href="{{ route('apbdes.dokumen', $document) }}">{{ $document->original_name }}</a></li>
                             @endforeach
                         </ul>
+                    @elseif ($locked)
+                        <p>Tidak ada dokumen untuk tahun ini.</p>
                     @endif
+                    @unless ($locked)
                     <form method="post" action="{{ route('admin.apbdes.dokumen') }}" enctype="multipart/form-data" class="admin-field"
                           x-data="budgetPdfUpload" data-upload-error="{{ $errors->getBag('budgetDocument')->first('document') }}"
                           x-on:submit="submit($event)" x-on:pageshow.window="sending = false" x-bind:aria-busy="sending.toString()">
                         @csrf
                         <input type="hidden" name="budget_id" value="{{ $budget->id }}">
+                        @if ($correcting)<input type="hidden" name="koreksi" value="1">@endif
                         @error('budget_id', 'budgetDocument')<p class="admin-form-error">{{ $message }}</p>@enderror
                         <label for="jenis-apbdes-pdf">Jenis dokumen</label>
                         <select class="admin-input" id="jenis-apbdes-pdf" name="type" required>
@@ -68,10 +73,12 @@
                         <p class="admin-budget__selection" role="status" x-text="selection ? 'Siap diunggah: '+selection : ''"></p>
                         <button class="admin-button" type="submit" x-bind:disabled="sending" x-text="sending ? 'Mengunggah…' : 'Unggah PDF'">Unggah PDF</button>
                     </form>
+                    @endunless
                 </section>
             @endif
         </div>
 
+        @unless ($locked)
         <dialog class="admin-dialog" x-ref="dialog" x-on:close="$refs.edit.focus()" aria-labelledby="judul-edit-apbdes">
             <header>
                 <h2 id="judul-edit-apbdes">APBDES</h2>
@@ -81,6 +88,7 @@
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="budget_id" value="{{ $budget?->id }}">
+                @if ($correcting)<input type="hidden" name="koreksi" value="1">@endif
                 @error('budget_id')<p class="admin-form-error" role="alert">Anggaran tersebut belum tersedia.</p>@enderror
                 @foreach ($fields as $name => $field)
                     <div class="admin-field">
@@ -98,5 +106,6 @@
                 <button class="admin-button admin-dialog__save" type="submit">Simpan</button>
             </form>
         </dialog>
+        @endunless
     </section>
 </x-admin.layout>

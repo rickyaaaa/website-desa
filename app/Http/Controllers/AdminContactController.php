@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactSetting;
+use App\Support\ArchiveLock;
 use App\Support\YearFilter;
 use Closure;
 use Illuminate\Contracts\View\View;
@@ -49,6 +50,7 @@ class AdminContactController extends Controller
             $data['office_hours'] = $this->parseSchedule($data['office_hours'] ?? '');
         }
         $setting = isset($data['record_id']) ? ContactSetting::findOrFail($data['record_id']) : new ContactSetting;
+        ArchiveLock::ensureEditable($request, $setting->year, ContactSetting::years());
         unset($data['record_id']);
         try {
             $setting->fill($data)->save();

@@ -34,21 +34,25 @@ class BudgetPageTest extends TestCase
             ->assertSeeText("Rp\u{00a0}0");
     }
 
-    public function test_year_selection_uses_the_requested_budget_only(): void
+    public function test_public_page_shows_only_the_latest_year_and_older_documents_need_an_admin(): void
     {
         Storage::fake('public');
         $this->seed(VillageBudgetSeeder::class);
         $document = VillageBudget::where('year', 2025)->sole()->documents()->where('type', BudgetItemType::Revenue)->sole();
         $url = route('apbdes.dokumen', $document);
 
-        $this->withoutVite()->get('/apbdes')->assertOk()
-            ->assertSeeText("Rp\u{00a0}5.000.000.000")
-            ->assertSee($url);
-        $this->get('/apbdes?tahun=2024')->assertOk()
-            ->assertSeeText("Rp\u{00a0}4.000.000.000")
-            ->assertDontSee($url);
-        $this->get('/apbdes?tahun[]=2024')->assertOk()
-            ->assertSeeText('Tahun anggaran yang dipilih belum tersedia.');
+        foreach (['/apbdes', '/apbdes?tahun=2024', '/apbdes?tahun[]=2024'] as $page) {
+            $this->withoutVite()->get($page)->assertOk()->assertSeeText('Tahun Anggaran 2025')
+                ->assertSeeText("Rp\u{00a0}5.000.000.000")->assertDontSeeText("Rp\u{00a0}4.000.000.000")
+                ->assertSee($url)->assertDontSee('name="tahun"', false);
+        }
+        $this->get($url)->assertOk();
+
+        VillageBudget::create(['year' => 2026, 'revenue' => 1, 'expenditure' => 1, 'development' => 1]);
+        $this->withoutVite()->get('/apbdes')->assertSeeText('Tahun Anggaran 2026')->assertDontSee($url);
+        $this->get($url)->assertNotFound();
+        $this->signInAdmin();
+        $this->get($url)->assertOk();
     }
 
     public function test_public_download_requires_an_existing_registered_pdf_within_the_budget_directory(): void

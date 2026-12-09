@@ -1,6 +1,7 @@
 @props(['record', 'id' => 'edit-tahun'])
 {{-- Kolom tahun di dalam formulir edit. record_id kosong berarti membuat data tahun baru. --}}
 <input type="hidden" name="record_id" value="{{ $record->exists ? $record->getKey() : '' }}">
+@if (request()->boolean('koreksi'))<input type="hidden" name="koreksi" value="1">@endif
 <div {{ $attributes->class('admin-field') }}>
     <label for="{{ $id }}">Tahun Data</label>
     <input id="{{ $id }}" class="admin-input" type="number" name="year" inputmode="numeric" required

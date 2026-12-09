@@ -20,14 +20,9 @@
     margin: .35rem auto 0;
     background: currentColor;
 }
-.budget-page__heading > p { margin-top: .6rem; font-size: .875rem; color: #475a60; }
+.budget-page__heading > p { margin-top: .8rem; font-size: 1.125rem; font-weight: 650; }
 .budget-empty { padding: 1.2rem 1rem; color: #475a60; text-align: center; }
 .budget-summary > .budget-empty { grid-column: 1 / -1; }
-.budget-year { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .55rem; margin-top: 1.35rem; font-weight: 650; }
-.budget-year select, .budget-year button { min-height: 2.75rem; padding-inline: .75rem; border: 1px solid #657c64; border-radius: .45rem; cursor: pointer; }
-.budget-year button { background: var(--color-sepang-leaf-ink); color: white; }
-.budget-year button:hover { background: #294a25; }
-.budget-year button:focus-visible { outline-color: #294a25; }
 
 .budget-summary {
     display: grid;

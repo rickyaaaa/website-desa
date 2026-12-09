@@ -25,7 +25,7 @@ class AdminBudgetTest extends TestCase
         $this->put('/admin/apbdes', array_replace($values, ['year' => 2026, 'revenue' => -1]))->assertSessionHasErrors('revenue');
         $this->put('/admin/apbdes', array_replace($values, ['year' => 2026]))->assertRedirect('/admin/apbdes?tahun=2026');
         $this->assertDatabaseCount('village_budgets', 2);
-        $this->withoutVite()->get('/apbdes?tahun=2025')->assertOk()->assertSeeText("Rp\u{00a0}6.200.000.000");
+        $this->withoutVite()->get('/apbdes')->assertOk()->assertSeeText('Tahun Anggaran 2026')->assertSeeText("Rp\u{00a0}6.200.000.000");
     }
 
     public function test_choosing_a_new_year_opens_the_form_and_accepts_rupiah_formatted_amounts(): void

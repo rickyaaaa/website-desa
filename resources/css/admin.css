@@ -280,4 +280,8 @@
 .admin-year-filter__control select { width: 13rem; min-height: 2.75rem; padding-block: .45rem; cursor: pointer; }
 .admin-year-filter__status { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; min-height: 2.75rem; color: #3d3d3d; }
 .admin-year-filter__status strong { color: #161616; }
+.admin-archive { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; max-width: 52rem; margin: 1.1rem 0 0 clamp(0rem, 5vw, 4.5rem); padding: .7rem 1rem; border-radius: .65rem; background: #eef1f3; color: #333; }
+.admin-archive--correcting { background: #f8eed1; color: #4d3a0c; }
+.admin-archive a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.admin-budget__fields .admin-archive { margin: 0; }
 .dashboard-year { margin: 0 0 1.25rem; }

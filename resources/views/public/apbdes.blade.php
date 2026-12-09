@@ -2,20 +2,8 @@
     <div class="budget-page">
         <header class="budget-page__heading">
             <h1>APBDesa</h1>
+            @if ($year)<p>Tahun Anggaran {{ $year }}</p>@endif
         </header>
-        @if ($years->isNotEmpty())
-            <form class="budget-year" method="get" action="{{ route('apbdes') }}">
-                <label for="tahun-anggaran">Tahun Anggaran</label>
-                <select id="tahun-anggaran" name="tahun" required>
-                    @if ($unavailable)<option value="" selected>Pilih tahun</option>@endif
-                    @foreach ($years as $availableYear)
-                        <option value="{{ $availableYear }}" @selected($year === $availableYear)>{{ $availableYear }}</option>
-                    @endforeach
-                </select>
-                <button type="submit">Tampilkan</button>
-            </form>
-        @endif
-        @if ($unavailable)<p class="budget-empty">Tahun anggaran yang dipilih belum tersedia.</p>@endif
 
         <section class="budget-summary" aria-label="Ringkasan anggaran">
             @forelse ($ringkasan as $pos)

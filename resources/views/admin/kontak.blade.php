@@ -10,13 +10,14 @@
     ];
 @endphp
 <x-admin.layout title="Kontak">
-    <section class="admin-budget admin-contact" x-data="adminEditor" data-open-editor="{{ $errors->any() || ($isNew && request()->boolean('tambah')) ? 'yes' : 'no' }}" aria-labelledby="admin-kontak-title">
+    <section class="admin-budget admin-contact" x-data="adminEditor" data-open-editor="{{ ! $locked && ($errors->any() || ($isNew && request()->boolean('tambah'))) ? 'yes' : 'no' }}" aria-labelledby="admin-kontak-title">
         <header class="admin-page-heading">
             <div><h1 id="admin-kontak-title">KONTAK</h1></div>
-            <button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $hasSetting ? 'Edit' : 'Tambah' }}</button>
+            @unless ($locked)<button class="admin-button admin-button--edit" type="button" x-ref="edit" x-on:click="startEdit()">{{ $hasSetting ? 'Edit' : 'Tambah' }}</button>@endunless
         </header>
         <x-admin.year-filter :years="$years" :selected="$selectedYear" route="admin.kontak" :add-url="route('admin.kontak', ['tambah' => 1])"
                              :adding="$isNew && $years->isNotEmpty()" :copied-from="$copiedFrom" />
+        <x-admin.archive-notice route="admin.kontak" :year="$selectedYear" :archived="$archived" :correcting="$correcting" />
         <div class="admin-contact__summary">
             @if (session('contact_status'))<p class="admin-form-notice" role="status">{{ session('contact_status') }}</p>@endif
             <div class="admin-field admin-contact__hours">
@@ -37,6 +38,7 @@
             <a class="admin-complaints__link admin-contact__public" href="{{ route('kontak') }}">Lihat halaman Kontak</a>
         </div>
 
+        @unless ($locked)
         <dialog class="admin-dialog" x-ref="dialog" x-on:close="$refs.edit.focus()" aria-labelledby="ubah-kontak-title">
             <header>
                 <h2 id="ubah-kontak-title">KONTAK {{ $isNew ? '(Tahun Baru)' : $setting->year }}</h2>
@@ -70,5 +72,6 @@
                 <button class="admin-button admin-dialog__save" type="submit">Simpan</button>
             </form>
         </dialog>
+        @endunless
     </section>
 </x-admin.layout>
