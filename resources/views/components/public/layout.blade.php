@@ -9,10 +9,10 @@
     <link rel="icon" href="{{ asset('images/beranda/lambang-manggarai-barat.png') }}" type="image/png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="public-site">
     <a class="skip-link" href="#konten">Langsung ke konten</a>
     <x-public.navbar :overlay="$overlayHeader" />
     <main id="konten" tabindex="-1">{{ $slot }}</main>
-    <footer class="site-footer" aria-label="Desa Sepang"></footer>
+    <x-public.footer />
 </body>
 </html>

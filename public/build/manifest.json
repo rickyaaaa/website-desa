@@ -8,9 +8,17 @@
     "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DfGwjnlx.css",
+    "file": "assets/app-CB05iTcC.css",
     "src": "resources/css/app.css",
     "isEntry": true
+  },
+  "resources/images/tenun-latar.svg": {
+    "file": "assets/tenun-latar-vYc8cbbJ.svg",
+    "src": "resources/images/tenun-latar.svg"
+  },
+  "resources/images/tenun-pita.svg": {
+    "file": "assets/tenun-pita-CbcpAXH1.svg",
+    "src": "resources/images/tenun-pita.svg"
   },
   "resources/js/app.js": {
     "file": "assets/app-BPkkEmVr.js",
