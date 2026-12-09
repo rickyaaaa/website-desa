@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasYearlyRecords;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class VillageProfile extends Model
 {
@@ -24,5 +25,16 @@ class VillageProfile extends Model
     protected function casts(): array
     {
         return ['boundaries' => 'array'];
+    }
+
+    /** File foto hanya dihapus bila tidak dipakai lagi oleh data tahun lain. */
+    public static function deleteUnusedPhotos(array $paths): void
+    {
+        foreach ($paths as $path) {
+            if (is_string($path) && preg_match('~\Aprofil/[a-f0-9-]{36}\.(jpg|png)\z~', $path)
+                && ! static::where('photo_path', $path)->orWhere('head_photo_path', $path)->exists()) {
+                Storage::disk('public')->delete($path);
+            }
+        }
     }
 }

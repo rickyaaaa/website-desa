@@ -8,23 +8,8 @@
                 <div><dt class="ruled-heading">Kode Pos</dt><dd>{{ $profile->postal_code ?: 'Belum tersedia' }}</dd></div>
             </dl>
             <section class="village-profile__section" aria-labelledby="struktur-desa">
-                <h2 id="struktur-desa">Struktur Perangkat Desa</h2>
-                @if ($profile->head_photo_path)
-                    <img class="village-profile__portrait" src="{{ asset('storage/'.$profile->head_photo_path) }}"
-                         alt="Gambar pada profil kepala desa" width="300" height="300" loading="lazy">
-                @endif
-                <p class="village-profile__head"><strong>{{ $profile->head_name ?: 'Belum tersedia' }}</strong><br>Kepala Desa</p>
-                <ul class="village-profile__roles" aria-label="Bagan jabatan desa">
-                    <li>Badan Permusyawaratan Desa</li>
-                    <li>Sekretaris Desa</li>
-                    <li>Kaur Tata Usaha dan Umum</li>
-                    <li>Kaur Keuangan</li>
-                    <li>Kaur Perencanaan</li>
-                    <li>Kasi Pemerintahan</li>
-                    <li>Kasi Kesejahteraan</li>
-                    <li>Kasi Pelayanan</li>
-                    <li>Kepala Dusun</li>
-                </ul>
+                <h2 id="struktur-desa">Struktur Organisasi Pemerintah Desa</h2>
+                <x-public.org-chart :profile="$profile" :officials="$officials" />
             </section>
             <section class="village-profile__section" aria-labelledby="visi-misi-desa">
                 <h2 id="visi-misi-desa">Visi dan Misi Desa</h2>

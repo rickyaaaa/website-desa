@@ -6,16 +6,44 @@
 .village-profile__section { margin-top: clamp(3.25rem, 8vw, 7.5rem); text-align: center; }
 .village-profile__section h2 { color: var(--color-sepang-leaf); font-size: clamp(1.85rem, 3.4vw, 3rem); font-weight: 750; line-height: 1.15; }
 .village-profile__section h2::after { content: ''; display: block; width: 7.625rem; height: 1px; margin: .55rem auto 0; background: currentColor; }
-.village-profile__portrait { width: min(100%, clamp(10rem, 29vw, 25rem)); aspect-ratio: 1; height: auto; object-fit: cover; margin: clamp(1.2rem, 4vw, 3.4rem) auto .7rem; border-radius: 50%; box-shadow: 0 2px 5px rgb(12 31 40 / 26%); }
-.village-profile__head { margin: 1rem auto; }
-.village-profile__roles { max-width: 56rem; margin: 1.7rem auto 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; }
-.village-profile__roles li { border-radius: .4rem; padding: .75rem .45rem; background: #e1eee5; font-weight: 650; overflow-wrap: anywhere; }
-.village-profile__roles li:nth-child(3n + 1) { color: #fff; background: #346136; }
-.village-profile__roles li:nth-child(3n + 2) { background: #f4e199; }
 .village-profile__vision { margin: clamp(1.5rem, 4vw, 3.4rem) auto 0; max-width: 70rem; font-size: clamp(1.25rem, 2.6vw, 2.35rem); font-style: italic; font-weight: 725; white-space: pre-line; overflow-wrap: anywhere; }
 .village-profile__photo { margin: clamp(1.5rem, 5vw, 4rem) auto 0; width: min(100%, 75rem); height: auto; aspect-ratio: 1200 / 568; object-fit: cover; border-radius: 1rem; }
 .village-profile__history { margin: clamp(1.3rem, 3.5vw, 3rem) auto 0; max-width: 69rem; text-align: left; font-size: clamp(1rem, 1.6vw, 1.4rem); line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
 .village-profile__empty { text-align: center; margin-top: 3rem; color: #475a60; }
 .admin-profile__new-photo { width: min(100%, 12.5rem); height: auto; object-fit: contain; }
 @media (width < 43rem) { .village-profile__identity dd { margin-inline-start: 1.6rem; } }
-@media (width < 32rem) { .village-profile__roles { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Bagan organisasi: garis putus-putus untuk mitra, garis penuh untuk bawahan Kepala Desa. */
+.org-chart { --org-line: #7fa07c; --org-gap: clamp(1rem, 2.5vw, 2rem); max-width: 74rem; margin: clamp(1.75rem, 4vw, 3rem) auto 0; line-height: 1.3; }
+.org-chart ul { display: grid; gap: .75rem; }
+.org-chart__person { display: flex; align-items: center; gap: .85rem; min-width: 0; padding: .8rem 1rem; border-radius: .75rem; background: #fefefe; box-shadow: 0 2px 4px rgb(12 31 40 / 16%); text-align: left; }
+.org-chart__person img { width: 3.5rem; height: auto; aspect-ratio: 1; flex: none; border-radius: 50%; object-fit: cover; }
+.org-chart__person > div { min-width: 0; overflow-wrap: anywhere; }
+.org-chart__person strong { display: block; font-weight: 720; }
+.org-chart__person span { color: #3f5548; font-size: .9375rem; }
+.org-chart__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem) minmax(0, 1fr); column-gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.org-chart__head { position: relative; grid-area: 1 / 2; flex-direction: column; padding: 1.5rem 1.25rem; background: #346136; color: #fff; text-align: center; }
+.org-chart__head img { width: clamp(8rem, 16vw, 11rem); border: 4px solid #f4e199; }
+.org-chart__head strong { font-size: 1.35rem; }
+.org-chart__head span { color: #e6f1e3; font-size: 1rem; }
+.org-chart__partners { position: relative; grid-area: 1 / 1; }
+.org-chart__partners--right { grid-area: 1 / 3; }
+.org-chart__partners::after { content: ''; position: absolute; top: 50%; left: 100%; width: clamp(1.5rem, 5vw, 4rem); border-top: 2px dashed var(--org-line); }
+.org-chart__partners--right::after { right: 100%; left: auto; }
+.org-chart__partners .org-chart__person { justify-content: center; min-height: 4.5rem; text-align: center; }
+.org-chart__units { position: relative; display: grid; grid-template-columns: repeat(var(--org-units), minmax(0, 1fr)); gap: var(--org-gap); padding-top: 4rem; }
+.org-chart__units::before, .org-chart__unit::before { content: ''; position: absolute; left: calc(50% - 1px); width: 2px; height: 2rem; background: var(--org-line); }
+.org-chart__units::before { top: 0; }
+.org-chart__unit { position: relative; }
+.org-chart__unit::before { top: -2rem; }
+.org-chart__unit::after { content: ''; position: absolute; top: -2rem; inset-inline: calc(var(--org-gap) / -2); height: 2px; background: var(--org-line); }
+.org-chart__unit:first-child::after { left: calc(50% - 1px); }
+.org-chart__unit:last-child::after { right: calc(50% - 1px); }
+.org-chart__unit h3 { margin-bottom: .75rem; padding: .7rem .75rem; border-radius: .75rem; background: #f4e199; font-size: 1.0625rem; font-weight: 730; }
+@media (width < 52rem) {
+    .org-chart__top { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .org-chart__head, .org-chart__partners, .org-chart__partners--right { grid-area: auto; }
+    .org-chart__partners .org-chart__person { min-height: 0; }
+    .org-chart__units { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-top: 1.75rem; }
+    .org-chart__partners::after, .org-chart__units::before, .org-chart__unit::before, .org-chart__unit::after { display: none; }
+}

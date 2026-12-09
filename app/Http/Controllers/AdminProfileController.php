@@ -19,7 +19,7 @@ use Throwable;
 
 class AdminProfileController extends Controller
 {
-    private const PHOTOS = ['photo' => 'photo_path', 'head_photo' => 'head_photo_path'];
+    private const PHOTOS = ['photo' => 'photo_path'];
 
     public function edit(Request $request): View
     {
@@ -34,7 +34,7 @@ class AdminProfileController extends Controller
 
     public function update(UpdateVillageProfileRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except(['photo', 'head_photo', 'record_id']);
+        $data = $request->safe()->except(['photo', 'record_id']);
         $recordId = $request->validated('record_id');
         if ($recordId) {
             ArchiveLock::ensureEditable($request, VillageProfile::findOrFail($recordId)->year, VillageProfile::years());
@@ -61,6 +61,13 @@ class AdminProfileController extends Controller
                     // Tahun baru memakai foto tahun terbaru bila admin tidak mengunggah foto baru.
                     $source = VillageProfile::latestRecord();
                     $profile->fill(array_filter($source?->only(array_values(self::PHOTOS)) ?? []));
+                    // Beranda memakai tahun terbaru, jadi isinya ikut dibawa agar tidak kosong saat tahun bertambah.
+                    if ($source && $data['year'] > $source->year) {
+                        $profile->fill($source->only(['head_name', 'head_photo_path', 'welcome_message']));
+                        if (array_filter($data['boundaries'] ?? []) === []) {
+                            $data['boundaries'] = $source->boundaries ?? [];
+                        }
+                    }
                 }
                 $old = $profile->exists ? array_intersect_key($profile->getAttributes(), $uploads) : [];
                 if (isset($data['boundaries'])) {
@@ -78,19 +85,8 @@ class AdminProfileController extends Controller
             throw $exception;
         }
 
-        $this->deleteUnusedPhotos($previous);
+        VillageProfile::deleteUnusedPhotos($previous);
 
         return to_route('admin.profil', ['tahun' => $profile->year])->with('profile_status', 'Profil desa tahun '.$profile->year.' berhasil disimpan.');
-    }
-
-    /** File foto hanya dihapus bila tidak dipakai lagi oleh data tahun lain. */
-    private function deleteUnusedPhotos(array $paths): void
-    {
-        foreach ($paths as $path) {
-            if (is_string($path) && preg_match('~\Aprofil/[a-f0-9-]{36}\.(jpg|png)\z~', $path)
-                && ! VillageProfile::where('photo_path', $path)->orWhere('head_photo_path', $path)->exists()) {
-                Storage::disk('public')->delete($path);
-            }
-        }
     }
 }

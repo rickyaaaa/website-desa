@@ -1,6 +1,6 @@
 @props(['title'])
 @php
-    $pages = ['dashboard' => 'Dashboard', 'profil' => 'Profil', 'statistik' => 'Statistik', 'apbdes' => 'APBDES', 'berita' => 'Berita', 'kontak' => 'Kontak', 'pengaduan' => 'Pengaduan'];
+    $pages = ['dashboard' => 'Dashboard', 'beranda' => 'Beranda', 'profil' => 'Profil', 'statistik' => 'Statistik', 'apbdes' => 'APBDES', 'berita' => 'Berita', 'kontak' => 'Kontak', 'pengaduan' => 'Pengaduan'];
 @endphp
 <!doctype html>
 <html lang="id">

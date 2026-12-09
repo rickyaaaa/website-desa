@@ -36,17 +36,18 @@ class HomePageTest extends TestCase
         $this->signInAdmin();
 
         $profile = [
-            'name' => 'Desa Contoh', 'head_name' => 'Kepala Contoh', 'postal_code' => '01234',
+            'name' => 'Desa Contoh', 'postal_code' => '01234',
             'address' => 'Alamat Contoh', 'vision_mission' => 'Visi Contoh', 'history' => 'Sejarah Contoh', 'year' => 2026,
         ];
         $this->put('/admin/profil', $profile + ['boundaries' => ['unknown' => 'Batas yang tidak valid']])
             ->assertSessionHasErrors('boundaries');
 
         $this->put('/admin/profil', $profile + [
-            'welcome_message' => 'Selamat datang dari Kepala Desa.',
             'boundaries' => ['north' => 'Desa Utara', 'west' => 'Desa Barat'],
-            'head_photo' => UploadedFile::fake()->image('kepala.png'),
         ])->assertRedirect('/admin/profil?tahun=2026')->assertSessionHasNoErrors();
+        $this->put('/admin/beranda', [
+            'head_name' => 'Kepala Contoh', 'welcome_message' => 'Selamat datang dari Kepala Desa.', 'head_photo' => UploadedFile::fake()->image('kepala.png'),
+        ])->assertRedirect('/admin/beranda')->assertSessionHasNoErrors();
 
         $published = VillageProfile::sole();
         Storage::disk('public')->assertExists($published->head_photo_path);

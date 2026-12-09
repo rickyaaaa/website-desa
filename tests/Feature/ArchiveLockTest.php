@@ -66,7 +66,7 @@ class ArchiveLockTest extends TestCase
         VillageBudget::create(['year' => 2026, 'revenue' => 1, 'expenditure' => 1, 'development' => 1]);
 
         $profileData = [
-            'record_id' => $profile->id, 'year' => 2025, 'name' => 'Desa Ubah', 'head_name' => 'Kades', 'postal_code' => '12345',
+            'record_id' => $profile->id, 'year' => 2025, 'name' => 'Desa Ubah', 'postal_code' => '12345',
             'address' => 'Alamat', 'vision_mission' => 'Visi', 'history' => 'Sejarah', 'photo' => UploadedFile::fake()->image('a.jpg'),
         ];
         // Tahun dari input tidak boleh dipakai untuk melewati kunci.

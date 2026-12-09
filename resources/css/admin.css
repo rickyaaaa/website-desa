@@ -122,7 +122,7 @@
 .admin-budget__documents button { justify-self: start; }
 .admin-budget__documents :is(input, a, p) { overflow-wrap: anywhere; }
 .admin-budget__documents form { max-width: 34rem; }
-.admin-budget__documents input[type='file']::file-selector-button { margin-right: .65rem; padding: .35rem .55rem; border-radius: .35rem; background: #e8f0f5; color: #173c57; font-weight: 650; cursor: pointer; }
+.admin-input[type='file']::file-selector-button { margin-right: .65rem; padding: .35rem .55rem; border-radius: .35rem; background: #e8f0f5; color: #173c57; font-weight: 650; cursor: pointer; }
 .admin-budget__documents [aria-invalid='true'] { border-color: #a12727; }
 .admin-budget__documents button:disabled { background: #435e70; cursor: wait; }
 .admin-budget__selection { color: #266138; font-size: .9rem; }
@@ -261,6 +261,30 @@
 }
 .admin-profile__boundaries { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
 .admin-profile__boundaries legend { font-weight: 700; margin-bottom: .5rem; }
+
+.admin-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 0 clamp(0rem, 5vw, 4.5rem); }
+.admin-tabs a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem 1.1rem; border: 1px solid #ababab; border-radius: .65rem; font-weight: 650; }
+.admin-tabs a:hover { background: #edf2f5; }
+.admin-tabs a[aria-current] { background: var(--admin-surface); border-color: var(--admin-surface); color: #fff; }
+.admin-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.admin-portrait { display: grid; place-items: center; width: 10rem; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #dadada; color: #424242; text-align: center; }
+.admin-portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+.admin-officials { display: grid; gap: 1.75rem; max-width: 60rem; margin: 1.5rem 0 1rem clamp(0rem, 5vw, 4.5rem); }
+.admin-officials h2 { margin-bottom: .35rem; font-size: 1.15rem; font-weight: 730; }
+.admin-officials li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .5rem 1rem; padding-block: .6rem; border-top: 1px solid #d9d9d9; }
+.admin-officials__photo { width: 3rem; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #e3e7e9; }
+.admin-officials__photo img { width: 100%; height: 100%; object-fit: cover; }
+.admin-officials li p { overflow-wrap: anywhere; }
+.admin-officials li p span { display: block; color: #525252; font-size: .9rem; }
+.admin-officials__actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+.admin-officials__actions form { display: flex; gap: .35rem; }
+.admin-officials__actions :is(button, a:not(.admin-complaints__link)) { display: inline-grid; place-items: center; min-height: 2.75rem; padding-inline: .8rem; border: 1px solid #ababab; border-radius: .55rem; font-weight: 650; }
+.admin-officials__actions :is(button:not(:disabled), a:not(.admin-complaints__link)):hover { background: #edf2f5; }
+.admin-officials__actions button:disabled { border-color: #dcdcdc; color: #767676; }
+.admin-officials__actions .admin-officials__delete { border-color: var(--admin-red); color: #992929; }
+.admin-field .admin-officials__remove { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+@media (width < 46rem) { .admin-officials__actions { grid-column: 1 / -1; } .admin-officials, .admin-tabs { margin-left: 0; } }
 
 /* Pemilih tahun data (Dashboard, Profil, Statistik, APBDES, Kontak) */
 .admin-year-filter {

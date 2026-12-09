@@ -17,7 +17,7 @@ class YearlyAdminDataTest extends TestCase
     use RefreshDatabase;
 
     private const PROFILE = [
-        'head_name' => 'Kepala Contoh', 'postal_code' => '01234', 'address' => 'Alamat Contoh',
+        'postal_code' => '01234', 'address' => 'Alamat Contoh',
         'vision_mission' => 'Visi Contoh', 'history' => 'Sejarah Contoh',
     ];
 
@@ -138,7 +138,7 @@ class YearlyAdminDataTest extends TestCase
 
     public function test_migration_assigns_a_year_to_existing_single_row_settings(): void
     {
-        $this->artisan('migrate:rollback', ['--step' => 1])->assertSuccessful();
+        $this->artisan('migrate:rollback', ['--step' => 2])->assertSuccessful();
         DB::table('contact_settings')->insert(['id' => 1, 'email' => 'lama@example.test', 'created_at' => '2024-03-01 08:00:00', 'updated_at' => '2024-05-01 08:00:00']);
         DB::table('village_statistics')->insert(['id' => 1, 'population' => 10, 'created_at' => null, 'updated_at' => null]);
 

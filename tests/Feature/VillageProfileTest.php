@@ -18,14 +18,14 @@ class VillageProfileTest extends TestCase
         $disk = Storage::fake('public');
         $this->signInAdmin();
         $data = [
-            'name' => 'Desa Contoh', 'head_name' => 'Kepala Contoh', 'postal_code' => '01234',
+            'name' => 'Desa Contoh', 'postal_code' => '01234',
             'address' => 'Alamat Contoh', 'vision_mission' => 'Visi Contoh', 'history' => 'Sejarah Contoh', 'year' => 2026,
         ];
         $this->put('/admin/profil', $data + ['photo' => UploadedFile::fake()->image('invalid.gif')])->assertSessionHasErrors('photo');
         $this->put('/admin/profil', $data + ['photo' => UploadedFile::fake()->image('foto.jpg')])->assertRedirect('/admin/profil?tahun=2026');
         $old = VillageProfile::sole()->photo_path;
         $data['record_id'] = VillageProfile::sole()->id;
-        $this->withoutVite()->get('/profil')->assertOk()->assertSeeText('Kepala Contoh')->assertSeeText('01234')->assertSee($old);
+        $this->withoutVite()->get('/profil')->assertOk()->assertSeeText('Alamat Contoh')->assertSeeText('01234')->assertSee($old);
 
         $this->put('/admin/profil', $data + ['photo' => UploadedFile::fake()->image('baru.png')])->assertRedirect('/admin/profil?tahun=2026');
         $disk->assertMissing($old);
