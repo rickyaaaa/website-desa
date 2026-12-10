@@ -197,19 +197,22 @@
 .home-map__heading .ruled-heading { gap: clamp(.75rem, 2.7vw, 2.45rem); }
 .home-map__heading .ruled-heading::before { flex-basis: clamp(1.75rem, 8.6vw, 7.75rem); }
 .home-map__heading p { margin-inline-start: clamp(2.5rem, 11.3vw, 10.2rem); }
-.home-map__figure {
-    position: relative;
-    margin-block: clamp(2rem, 5.6vw, 5rem) clamp(2.5rem, 5vw, 4.5rem);
+.home-map__figure { margin-block: clamp(2rem, 5.6vw, 5rem) clamp(2.5rem, 5vw, 4.5rem); }
+.home-map__figure iframe {
+    display: block;
+    width: 100%;
+    height: clamp(20rem, 34vw, 30rem);
+    border: 0;
     background: #f6f1e3;
 }
-.home-map__figure img { width: 100%; min-height: 15rem; object-fit: cover; }
-.home-map__figure figcaption {
-    position: absolute;
-    inset: auto .625rem .625rem auto;
-    padding: .3rem .5rem;
-    background: white;
-    font-size: .8rem;
-    font-weight: 550;
+.home-map__figure figcaption { margin-top: .5rem; text-align: end; }
+.home-map__figure figcaption a {
+    display: inline-block;
+    padding-block: .6rem;
+    color: var(--color-sepang-leaf-ink);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: .25em;
 }
 .home-map__boundaries { padding-inline: .75rem; }
 .home-map__boundaries h3 { margin-bottom: 1.3rem; }

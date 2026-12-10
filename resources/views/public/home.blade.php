@@ -39,9 +39,11 @@
             <p>Menampilkan peta dan titik lokasi di sekitar Desa Sepang</p>
         </div>
         <figure class="home-map__figure">
-            <img src="{{ asset('images/beranda/peta-contoh.webp') }}" width="1371" height="475" loading="lazy"
-                 alt="Peta sekitar Sepang, termasuk Tanjung Boleng, Tendang, Kondo, dan Lando">
-            <figcaption>Pratinjau peta</figcaption>
+            <iframe src="{{ config('beranda.peta.embed') }}" title="Peta lokasi {{ $villageName }} di Google Maps"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption>
+                <a href="{{ config('beranda.peta.tautan') }}" target="_blank" rel="noopener">Buka di Google Maps</a>
+            </figcaption>
         </figure>
         <div class="home-map__boundaries">
             <h3>Detail Batasan Wilayah Secara Geografis:</h3>

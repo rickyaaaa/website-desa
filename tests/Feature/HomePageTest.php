@@ -23,7 +23,9 @@ class HomePageTest extends TestCase
                 ->assertSeeText('Sambutan Kepala Desa')
                 ->assertSeeText('Sambutan kepala desa belum tersedia.')
                 ->assertSeeText('Data belum tersedia.')
-                ->assertSeeText('Peta Desa');
+                ->assertSeeText('Peta Desa')
+                ->assertSee(config('beranda.peta.embed'))
+                ->assertSee(config('beranda.peta.tautan'));
         } finally {
             config(['database.default' => $connection]);
         }
