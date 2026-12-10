@@ -24,8 +24,8 @@ class HomePageTest extends TestCase
                 ->assertSeeText('Sambutan kepala desa belum tersedia.')
                 ->assertSeeText('Data belum tersedia.')
                 ->assertSeeText('Peta Desa')
-                ->assertSee(config('beranda.peta.embed'))
-                ->assertSee(config('beranda.peta.tautan'));
+                ->assertSee('src="https://www.google.com/maps/embed?pb=', false)
+                ->assertSee('href="https://maps.app.goo.gl/gyWFPbpYSPTeeShw8"', false);
         } finally {
             config(['database.default' => $connection]);
         }

@@ -39,10 +39,11 @@
             <p>Menampilkan peta dan titik lokasi di sekitar Desa Sepang</p>
         </div>
         <figure class="home-map__figure">
-            <iframe src="{{ config('beranda.peta.embed') }}" title="Peta lokasi {{ $villageName }} di Google Maps"
+            {{-- Titik "Desa Sepang" (G39C+QHW). Ditulis di sini, bukan di config, karena cache config server tidak diperbarui saat deploy. --}}
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6000!2d120.0714902!3d-8.4805124!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2db4790131151929%3A0xcbcae599df3a09b7!2sDesa%20Sepang!5e0!3m2!1sid!2sid" title="Peta lokasi {{ $villageName }} di Google Maps"
                     loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             <figcaption>
-                <a href="{{ config('beranda.peta.tautan') }}" target="_blank" rel="noopener">Buka di Google Maps</a>
+                <a href="https://maps.app.goo.gl/gyWFPbpYSPTeeShw8" target="_blank" rel="noopener">Buka di Google Maps</a>
             </figcaption>
         </figure>
         <div class="home-map__boundaries">
